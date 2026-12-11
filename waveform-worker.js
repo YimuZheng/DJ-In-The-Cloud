@@ -1,0 +1,3 @@
+import {analyzeTrackEnergy} from './coach-analysis.js?v=07a1';
+import {analyzeWaveform} from './waveform-analysis.js?v=R12';
+self.onmessage=({data})=>{try{const result=analyzeWaveform(data.channels,data.sampleRate);try{result.coach=analyzeTrackEnergy(data.channels,data.sampleRate)}catch(e){result.coachError=e.message||String(e)}self.postMessage({result},[result.peak.buffer,result.low.buffer,result.mid.buffer,result.high.buffer,...(result.coach?[result.coach.rmsDb.buffer,result.coach.smoothDb.buffer,result.coach.relativeDb.buffer]:[])]);}catch(e){self.postMessage({error:e.message||String(e)})}};

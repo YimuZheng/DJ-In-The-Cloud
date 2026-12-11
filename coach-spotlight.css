@@ -1,0 +1,24 @@
+/* Separate fixed overlay: no changes to the Performance layout or control geometry. */
+#coach-spotlight{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+#coach-live[hidden]{display:none!important}
+#coach-live{position:fixed;z-index:35;display:block;width:min(336px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;box-sizing:border-box;padding:18px 19px 15px;background:#252525;border:1px solid #d5f99a;border-radius:9px;box-shadow:0 12px 32px #0009;line-height:1.4}
+#coach-live[data-stage=replan]{border-color:#f0bd78}
+.coach-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#d5f99a;font:700 10px Arial,sans-serif;letter-spacing:.8px;margin-bottom:10px}
+#coach-instruction{font-size:21px;line-height:1.18;letter-spacing:-.3px;font-weight:700;margin:0 0 9px;color:#f0f0f0}
+#coach-detail{font-size:14px;color:#eee;line-height:1.4}
+#coach-clock{font:700 25px monospace;color:#d5f99a;margin:10px 0;white-space:normal}
+#coach-clock:empty,#coach-why:empty,#coach-feedback:empty,#coach-actions:empty{display:none}
+#coach-why{font-size:12px;color:#bdbdbd;line-height:1.45;margin-top:10px}
+#coach-feedback{font-size:12px;color:#f0bd78;line-height:1.45;margin-top:9px}
+#coach-progress{display:flex;gap:4px;margin-top:13px}#coach-progress i{height:3px;flex:1;background:#484848;border-radius:2px}#coach-progress i.done{background:#d5f99a}
+#coach-hint{font-size:11px;color:#bbb;margin-top:7px}
+#coach-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}#coach-actions button[hidden]{display:none}#coach-actions button{font-size:12px;min-height:29px}
+#coach-report:not([hidden]){border-color:#d5f99a;color:#d5f99a}
+.coach-live-on #coach-preview{border-color:#eee;color:#eee}
+.coach-live-on #tooltip{display:none!important}
+.coach-live-on #notice{z-index:60}
+@media(max-height:780px){#coach-live{padding:13px 15px 11px}#coach-instruction{font-size:19px}#coach-detail{font-size:13px}#coach-clock{font-size:22px;margin:6px 0}#coach-why{margin-top:6px}#coach-progress{margin-top:9px}}
+#coach-actions:not(:has(button:not([hidden]))){display:none}
+#coach-progress[hidden]{display:none}
+#coach-offset[hidden]{display:none}#coach-offset{margin:8px 0 2px}.offset-track{height:8px;background:#444;position:relative;border-radius:4px}.offset-track i{position:absolute;top:0;bottom:0;background:#d5f99a80;border-radius:3px}.offset-track b{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#e989c9;border:1px solid #eee;transform:translate(-50%,-50%)}.offset-labels{display:flex;justify-content:space-between;color:#aaa;font-size:10px;margin-top:4px}.offset-labels span:nth-child(2){color:#d5f99a}
+.coach-demo-on .workspace,.coach-demo-on .alignment{pointer-events:none}.coach-demo-on header button:not(#coach-preview):not(#performance-mode){pointer-events:none}.coach-demo-on #coach-actions button{flex:1 1 auto}
